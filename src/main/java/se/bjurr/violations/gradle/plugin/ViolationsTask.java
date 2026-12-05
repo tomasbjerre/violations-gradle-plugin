@@ -8,6 +8,7 @@ import static se.bjurr.violations.git.ViolationsReporterDetailLevel.VERBOSE;
 import static se.bjurr.violations.lib.ViolationsApi.violationsApi;
 import static se.bjurr.violations.lib.model.SEVERITY.INFO;
 import static se.bjurr.violations.lib.model.codeclimate.CodeClimateTransformer.fromViolations;
+import static se.bjurr.violations.lib.util.JsonMappers.JSON_MAPPER;
 
 import java.io.File;
 import java.io.IOException;
@@ -35,7 +36,6 @@ import se.bjurr.violations.lib.model.Violation;
 import se.bjurr.violations.lib.model.sarif.SarifTransformer;
 import se.bjurr.violations.lib.reports.Parser;
 import se.bjurr.violations.lib.util.Filtering;
-import tools.jackson.databind.ObjectMapper;
 
 @DisableCachingByDefault(
     because = "Reads report files from disk and prints violations as a side effect")
@@ -198,7 +198,7 @@ public class ViolationsTask extends DefaultTask {
 
   private void createJsonFile(final Object object, final File file) throws IOException {
     final String codeClimateReport =
-        new ObjectMapper().writerWithDefaultPrettyPrinter().writeValueAsString(object);
+        JSON_MAPPER.writerWithDefaultPrettyPrinter().writeValueAsString(object);
     final Path path = file.toPath();
     Files.createDirectories(path.getParent());
     Files.write(
