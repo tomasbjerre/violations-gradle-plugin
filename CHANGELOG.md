@@ -1,3 +1,9 @@
+## 4.5.5 (2026-12-05)
+
+### Bug Fixes
+
+-  tags ([4cb9a](https://github.com/tomasbjerre/violations-gradle-plugin/commit/4cb9a57df63a59a) Tomas Bjerre)  
+
 ## 4.5.1 (2026-10-03)
 
 ### Dependency updates
